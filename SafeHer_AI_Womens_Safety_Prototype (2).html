@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeHer AI — Women's Safety Prototype</title>
+<style>
+:root{--purple:#6b3fa0;--pink:#f6e9f7;--ink:#28213b;--muted:#6c6678;--red:#d93455;--bg:#faf7fc}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#5e2f91,#a44eaa);color:white;padding:24px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:800;letter-spacing:.3px}.tag{opacity:.9;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;border-radius:999px;padding:9px 14px;background:#ffffff22;color:white;cursor:pointer;font-weight:600}
+main{max-width:1050px;margin:24px auto;padding:0 16px}.hero{background:white;border-radius:24px;padding:28px;box-shadow:0 8px 30px #39204b0c;display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 12px}.hero p{color:var(--muted);margin:0 0 18px}
+.sos{background:var(--red);color:white;border:0;border-radius:18px;padding:18px 28px;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #d9345530}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.pulse{height:190px;border-radius:50%;width:190px;margin:auto;background:radial-gradient(circle,#fce9f2 0 35%,#f6d8e8 36% 58%,#edd0f5 59%);display:grid;place-items:center;font-size:62px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.card{background:white;padding:20px;border-radius:18px;box-shadow:0 8px 25px #39204b08}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:14px;margin:0 0 14px}.card button,.action{background:var(--pink);color:var(--purple);border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
+section.panel{display:none;background:white;padding:24px;border-radius:20px;margin-top:18px;box-shadow:0 8px 25px #39204b08}section.panel.active{display:block}
+label{display:block;font-weight:700;margin:12px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid #ddd2e8;border-radius:10px;font:inherit}textarea{min-height:100px}
+.result{background:#f8f0fb;border-radius:12px;padding:14px;margin-top:14px;white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);padding:28px;font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.pulse{height:130px;width:130px;font-size:45px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">🟣 SafeHer AI</div><div class="tag">Your Safety. Your Voice. Your Power.</div></div>
+<nav><button onclick="show('home')">Home</button><button onclick="show('guide')">Safety Guide</button><button onclick="show('contacts')">Trusted Contacts</button><button onclick="show('report')">Report</button></nav></header>
+<main>
+<div id="home">
+<div class="hero"><div><h1>Safety starts with being prepared.</h1><p>A simple safety companion for trusted contacts, practical safety guidance and access to help.</p><button class="sos" onclick="sos()">SOS • Get Help</button><div class="note">Demo only: this button does not contact police or share your location.</div></div><div class="pulse">🛡️</div></div>
+<div class="grid">
+<div class="card"><h3>🧭 Safety Guide</h3><p>Practical steps for travel, public spaces and emergencies.</p><button onclick="show('guide')">Explore guide →</button></div>
+<div class="card"><h3>📞 Trusted Contacts</h3><p>Prepare a personal list of people you can reach quickly.</p><button onclick="show('contacts')">Manage contacts →</button></div>
+<div class="card"><h3>💬 SafeHer AI Assistant</h3><p>Ask for general safety planning tips (prototype responses).</p><button onclick="show('assistant')">Ask assistant →</button></div>
+</div></div>
+<section class="panel" id="guide"><h2>Safety Guide</h2><ul><li>Share your trip plan and expected arrival with someone you trust.</li><li>Prefer well-lit, populated routes and verified transport.</li><li>Keep your phone charged and emergency numbers accessible.</li><li>If you feel unsafe, move toward a staffed/public place and ask for help.</li><li>In immediate danger in India, call <b>112</b> if safe to do so.</li></ul><p class="note">These are general suggestions—not a guarantee of safety. Follow local emergency guidance.</p></section>
+<section class="panel" id="contacts"><h2>Trusted Contacts (local demo)</h2><p>Enter a contact to create a quick-call link. Information stays in this browser session only.</p><label>Contact name</label><input id="cname" placeholder="e.g. Mom"><label>Phone number</label><input id="cphone" placeholder="10-digit number" inputmode="tel"><button class="action" onclick="addContact()">Add contact</button><div id="contactList" class="result">No contacts added yet.</div></section>
+<section class="panel" id="report"><h2>Anonymous Feedback / Report</h2><p>Prototype form: entries are not sent or stored. Do not enter names, addresses or sensitive details.</p><label>Category</label><select id="category"><option>Unsafe public place</option><option>Transport concern</option><option>Harassment concern</option><option>Other safety issue</option></select><label>Area (optional; no exact address)</label><input id="area" placeholder="e.g. bus stop / locality"><label>What would you like to share?</label><textarea id="reportText" placeholder="Describe the issue without identifying people"></textarea><button class="action" onclick="reportPreview()">Preview report</button><div id="reportResult" class="result" hidden></div></section>
+<section class="panel" id="assistant"><h2>SafeHer AI Assistant</h2><p>Ask a safety-planning question. This demo uses sample responses, not a live AI model.</p><label>Your question</label><textarea id="question" placeholder="How can I prepare for a late commute?"></textarea><button class="action" onclick="ask()">Get guidance</button><div id="answer" class="result" hidden></div></section>
+</main><footer>SafeHer AI student prototype • Privacy-first design • Not an emergency service</footer>
+<script>
+function show(id){document.querySelectorAll('section.panel').forEach(x=>x.classList.remove('active'));if(id!=='home')document.getElementById(id).classList.add('active');document.getElementById('home').style.display=id==='home'?'block':'none';window.scrollTo({top:0,behavior:'smooth'})}
+function sos(){alert('DEMO SOS\\nIf you are in immediate danger, call India emergency number 112 if safe. This prototype does not call anyone or share location.');}
+let contacts=[];
+function addContact(){let n=document.getElementById('cname').value.trim(),p=document.getElementById('cphone').value.trim();if(!n||!p){alert('Enter both name and phone.');return;}contacts.push({n,p});document.getElementById('contactList').innerHTML=contacts.map(c=>`<div>👤 ${escapeHtml(c.n)} — <a href="tel:${escapeHtml(c.p)}">Call ${escapeHtml(c.p)}</a></div>`).join('');document.getElementById('cname').value='';document.getElementById('cphone').value='';}
+function reportPreview(){let t=document.getElementById('reportResult');t.hidden=false;t.textContent='Preview only — not submitted\\nCategory: '+document.getElementById('category').value+'\\nArea: '+document.getElementById('area').value+'\\nDetails: '+document.getElementById('reportText').value;}
+function ask(){let q=document.getElementById('question').value.toLowerCase(),a='Consider sharing your plan with a trusted person, keeping your phone charged, and choosing a public, well-lit place. If there is immediate danger, contact local emergency services when safe.';if(q.includes('late')||q.includes('commute'))a='Before leaving, share your route and ETA with a trusted contact, use verified transport, check the vehicle/driver details, sit near other passengers where appropriate, and check in on arrival. If you feel unsafe, move to a staffed/public place and call for help.';if(q.includes('harass')||q.includes('follow'))a='Move toward a busy, staffed place; avoid going somewhere isolated; alert a trusted person; ask staff/security for help. If immediate danger, call 112 in India when safe. You do not need to confront the person.';let el=document.getElementById('answer');el.hidden=false;el.textContent=a+'\\n\\nThis is general guidance, not live AI or professional emergency advice.';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
